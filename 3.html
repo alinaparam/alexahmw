@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Домашняя работа для Alex</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Nunito:wght@400;600;700;800&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#F3EFE9;
+    --card:#FBF8F3;
+    --paper:#FFFDF9;
+    --accent:#C97B5B;
+    --accent-dark:#A85D3F;
+    --accent-soft:#F3E2D7;
+    --ink:#3A3532;
+    --muted:#6B625C;
+    --line:#D9CFC2;
+    --ok:#A9BFA0;      --ok-soft:#EDF3E8;   --ok-ink:#5F7A52;
+    --warn:#E8C989;    --warn-soft:#F7EDD6; --warn-ink:#8A6A2F;
+    --bad:#D98B7A;     --bad-soft:#F6E3DD;  --bad-ink:#A25A47;
+    --font-head:'Playfair Display', Georgia, 'Times New Roman', serif;
+    --font-body:'Nunito', 'DejaVu Sans', Verdana, sans-serif;
+    --font-hand:'Caveat', cursive;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+
+  body{
+    font-family:var(--font-body);
+    font-size:16.5px; line-height:1.6;
+    color:var(--ink);
+    background:var(--bg);
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  ::selection{ background:var(--accent-soft); color:var(--accent-dark); }
+
+  /* ---------- фон: фото + лёгкий бежевый фейд ---------- */
+  .bg-layer{ position:fixed; inset:0; z-index:-2; background:#F3EFE9 url('photo.jpg') center / cover no-repeat; }
+  .bg-overlay{
+    position:fixed; inset:0; z-index:-1;
+    background:linear-gradient(180deg,
+      rgba(243,239,233,.97) 0%,
+      rgba(243,239,233,.86) 26%,
+      rgba(243,239,233,.82) 55%,
+      rgba(243,239,233,.95) 100%);
+  }
+
+  .container{ max-width:980px; margin:0 auto; padding:40px 20px 30px; display:flex; flex-direction:column; gap:30px; }
+
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:22px; padding:32px; }
+  .hidden{ display:none !important; }
+
+  h1,h2,h3{ font-family:var(--font-head); line-height:1.2; }
+  button{ font-family:inherit; }
+  button:focus-visible, .mem-card:focus-visible{ outline:2px solid var(--accent-dark); outline-offset:3px; }
+
+  .hand{ font-family:var(--font-hand); color:var(--accent-dark); font-size:1.45rem; line-height:1.1; }
+
+  .reveal{ opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:none; }
+
+  /* ================= ШАПКА ================= */
+  .cover{ position:relative; overflow:hidden; display:flex; flex-direction:column; gap:16px; padding:40px 36px; }
+
+  .doodle{ position:absolute; color:var(--accent); pointer-events:none; }
+  .d-bulb{ width:104px; top:-8px; right:30px; opacity:.30; transform:rotate(9deg); animation:floaty 7s ease-in-out infinite; }
+  .d-mountain{ width:118px; right:200px; bottom:-20px; opacity:.20; animation:floaty 8s ease-in-out 1s infinite; }
+  .d-sun{ width:72px; left:-8px; bottom:-14px; opacity:.35; animation:floaty 9s ease-in-out .5s infinite reverse; }
+  @keyframes floaty{ 0%,100%{ translate:0 0; } 50%{ translate:0 -9px; } }
+
+  .cover-top{ display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  .tag{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:.78rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--accent-dark);
+    border:1px solid #E4C5B2; background:var(--accent-soft);
+    padding:7px 15px; border-radius:99px;
+  }
+  .tag svg{ width:14px; height:14px; }
+  .date{ font-family:var(--font-hand); font-size:1.35rem; color:var(--muted); transform:rotate(-1.5deg); }
+
+  .cover h1{ font-size:clamp(2.4rem, 5.5vw, 3.7rem); font-weight:600; letter-spacing:-.01em; }
+  .squiggle{ display:block; margin-top:2px; }
+  .for-note{
+    display:inline-block; font-family:var(--font-hand);
+    font-size:clamp(1.7rem, 3.4vw, 2.3rem); font-weight:700;
+    color:var(--accent); transform:rotate(-3deg); margin-top:2px;
+  }
+  .lead{ max-width:680px; color:var(--muted); font-size:1.05rem; }
+  .lead b{ color:var(--ink); }
+
+  .chips{ display:flex; flex-wrap:wrap; gap:10px; margin-top:6px; }
+  .chip{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:8px 16px; border-radius:99px;
+    border:1px solid var(--line); background:var(--paper);
+    font-size:.88rem; font-weight:700; color:var(--muted);
+    transition:transform .2s ease, border-color .2s ease;
+  }
+  .chip:hover{ transform:translateY(-2px); border-color:var(--accent); }
+  .chip svg{ width:16px; height:16px; color:var(--accent); }
+
+  /* ================= ШАГИ ================= */
+  .steps{ display:flex; gap:16px; flex-wrap:wrap; }
+  .step{
+    flex:1 1 240px;
+    background:var(--card); border:1px solid var(--line); border-radius:18px;
+    padding:20px 22px; display:flex; gap:15px; align-items:flex-start;
+    transition:transform .25s ease, border-color .25s ease;
+  }
+  .step:hover{ transform:translateY(-3px); border-color:#E4C5B2; }
+  .step-ico{
+    flex:0 0 auto; width:46px; height:46px; border-radius:14px;
+    background:var(--accent-soft); border:1px solid #EAD3C3;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .step-ico svg{ width:23px; height:23px; color:var(--accent-dark); }
+  .step-over{ font-size:.72rem; font-weight:800; letter-spacing:.15em; text-transform:uppercase; color:var(--accent); }
+  .step h3{ font-size:1.16rem; margin:2px 0 4px; }
+  .step p{ font-size:.9rem; color:var(--muted); line-height:1.5; }
+
+  /* ================= БЛОКИ: ОБЩЕЕ ================= */
+  .block-head{
+    display:flex; align-items:flex-start; justify-content:space-between; gap:18px; flex-wrap:wrap;
+    border-bottom:1px dashed var(--line);
+    padding-bottom:20px; margin-bottom:24px;
+  }
+  .block-title-row{ display:flex; gap:16px; align-items:flex-start; }
+  .block-badge{
+    flex:0 0 auto; width:50px; height:50px; border-radius:16px;
+    background:var(--accent); border:1px solid var(--accent-dark); color:#FFF8F1;
+    font-family:var(--font-head); font-size:1.6rem; font-weight:700;
+    display:flex; align-items:center; justify-content:center;
+    transform:rotate(-4deg); transition:transform .25s ease;
+  }
+  .block:hover .block-badge{ transform:rotate(3deg) scale(1.05); }
+  .block-overline{ font-size:.72rem; font-weight:800; letter-spacing:.17em; text-transform:uppercase; color:var(--accent); }
+  .block h2{ font-size:1.7rem; font-weight:600; margin:2px 0 4px; }
+  .block-sub{ font-size:.95rem; color:var(--muted); max-width:560px; }
+
+  .head-chip{
+    display:inline-flex; align-items:center; gap:9px;
+    padding:10px 18px; border-radius:99px;
+    background:var(--accent-soft); border:1px solid #E4C5B2;
+    font-weight:800; font-size:1.02rem; color:var(--accent-dark);
+    font-variant-numeric:tabular-nums;
+  }
+  .head-chip svg{ width:17px; height:17px; }
+  .head-chip.low{ background:var(--bad-soft); border-color:#E5B4A6; color:var(--bad-ink); animation:pulse 1s ease infinite; }
+  @keyframes pulse{ 0%,100%{ transform:scale(1);} 50%{ transform:scale(1.05);} }
+
+  .start-screen{ display:flex; flex-direction:column; align-items:center; gap:14px; text-align:center; padding:36px 12px; }
+  .start-ico{
+    width:76px; height:76px; border-radius:50%;
+    background:var(--accent-soft); border:1px dashed #DEB79E;
+    display:flex; align-items:center; justify-content:center;
+    animation:floaty 5s ease-in-out infinite;
+  }
+  .start-ico svg{ width:36px; height:36px; color:var(--accent-dark); }
+  .start-screen .note{ color:var(--muted); font-size:.98rem; }
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:10px;
+    border:none; cursor:pointer; font-weight:800; font-size:1rem;
+    border-radius:99px; padding:13px 30px;
+    transition:transform .18s ease, background .2s ease, border-color .2s ease;
+  }
+  .btn svg{ width:18px; height:18px; }
+  .btn:hover{ transform:translateY(-2px); }
+  .btn:active{ transform:translateY(1px) scale(.98); }
+  .btn-primary{ background:var(--accent); color:#FFF8F1; border:1px solid var(--accent-dark); }
+  .btn-primary:hover{ background:var(--accent-dark); }
+
+  /* ================= БЛОК 1: MEMORY ================= */
+  .mem-stats{ display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:20px; font-size:.95rem; color:var(--muted); }
+  .mem-stats b{ color:var(--accent-dark); font-size:1.05rem; }
+  .mini-track{ flex:1; min-width:140px; height:9px; border-radius:99px; background:#EFE5D5; border:1px solid var(--line); overflow:hidden; display:flex; }
+  .mini-fill{ height:100%; width:0%; background:linear-gradient(90deg, var(--accent), var(--accent-dark)); border-radius:99px; transition:width .45s ease; }
+
+  .mem-grid{ display:flex; flex-wrap:wrap; gap:14px; }
+  .mem-card{
+    flex:0 0 calc(25% - 10.5px);
+    height:152px;
+    perspective:900px; cursor:pointer; position:relative;
+    transition:transform .2s ease;
+  }
+  .mem-card:not(.matched):hover{ transform:translateY(-3px); }
+  @media (max-width:900px){ .mem-card{ flex:0 0 calc(33.333% - 9.4px); } }
+  @media (max-width:640px){
+    .mem-card{ flex:0 0 calc(50% - 7px); height:188px; }
+    .mem-word.def{ font-size:.72rem !important; }
+  }
+
+  .mem-inner{ position:absolute; inset:0; transform-style:preserve-3d; transition:transform .55s cubic-bezier(.35,.15,.25,1); }
+  .mem-card.flipped .mem-inner, .mem-card.matched .mem-inner{ transform:rotateY(180deg); }
+
+  .mem-face{
+    position:absolute; inset:0;
+    backface-visibility:hidden; -webkit-backface-visibility:hidden;
+    border-radius:14px; border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center;
+    padding:10px 12px; text-align:center; overflow:hidden;
+  }
+  .mem-front{ background:linear-gradient(145deg, #F6E9DD, #F0DECE); border-color:#E6CDBB; }
+  .mem-front svg{ width:26px; height:26px; color:var(--accent); opacity:.55; }
+  .mem-back{ background:var(--paper); transform:rotateY(180deg); }
+  .mem-word{ line-height:1.35; }
+  .mem-word.en{ font-family:var(--font-head); font-style:italic; font-weight:600; font-size:1.1rem; color:var(--accent-dark); }
+  .mem-word.def{ font-size:.8rem; font-weight:600; color:var(--ink); }
+  .mem-back .dot{ position:absolute; top:8px; right:8px; width:7px; height:7px; border-radius:50%; }
+  .mem-back .dot.en{ background:var(--accent); }
+  .mem-back .dot.def{ background:var(--ok); }
+
+  .mem-card.matched .mem-back{ background:var(--ok-soft); border-color:#B9CBAF; }
+  .mem-card.matched{ animation:pop .5s ease; cursor:default; }
+  @keyframes pop{ 0%{ transform:scale(1);} 40%{ transform:scale(1.1);} 100%{ transform:scale(1);} }
+  .mem-card.shake{ animation:shake .4s ease; }
+  @keyframes shake{ 0%,100%{ translate:0 0;} 25%{ translate:-6px 0;} 55%{ translate:6px 0;} 80%{ translate:-3px 0;} }
+
+  /* ================= БЛОК 2: ТЕСТ ================= */
+  .stage-tags{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:4px; }
+  .stage-tag{
+    font-size:.75rem; font-weight:800; color:var(--muted);
+    border:1px solid var(--line); background:var(--paper);
+    border-radius:99px; padding:5px 12px;
+  }
+
+  .g-top{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .step-chip{
+    font-size:.85rem; font-weight:800; color:var(--muted);
+    border:1px solid var(--line); background:var(--paper);
+    padding:7px 14px; border-radius:99px; font-variant-numeric:tabular-nums;
+  }
+  .stage-chip{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:7px 15px; border-radius:99px; font-weight:800; font-size:.88rem;
+    background:var(--accent-soft); color:var(--accent-dark); border:1px solid #E4C5B2;
+  }
+  .g-progress{ display:flex; margin:18px 0 6px; }
+
+  .q-prompt{ text-align:center; font-size:.8rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-top:14px; }
+  .sentence{
+    font-family:var(--font-head); font-weight:600;
+    font-size:clamp(1.4rem, 3.2vw, 2rem); line-height:1.45;
+    text-align:center; padding:14px 8px 22px;
+  }
+  .sentence .blank{ color:var(--accent); }
+
+  .opts{ display:flex; flex-direction:column; gap:10px; max-width:660px; margin:0 auto; }
+  .opt-btn{
+    display:flex; align-items:center; gap:14px;
+    padding:13px 18px; border-radius:14px;
+    border:1.5px solid var(--line); background:var(--paper);
+    cursor:pointer; text-align:left;
+    font-family:var(--font-body); font-size:1.02rem; font-weight:700; color:var(--ink);
+    transition:transform .15s ease, border-color .2s ease, background .2s ease;
+  }
+  .opt-btn:hover:not(:disabled){ transform:translateY(-2px); border-color:var(--accent); background:var(--accent-soft); }
+  .opt-btn:disabled{ cursor:default; }
+  .opt-mark{
+    flex:0 0 auto; width:30px; height:30px; border-radius:50%;
+    background:var(--accent-soft); border:1px solid #EAD3C3; color:var(--accent-dark);
+    font-family:var(--font-head); font-weight:700; font-size:.95rem;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .opt-btn.correct{ background:var(--ok-soft); border-color:#9DBB90; }
+  .opt-btn.correct .opt-mark{ background:var(--ok); border-color:#9DBB90; color:#2F4227; }
+  .opt-btn.wrongpick{ background:var(--bad-soft); border-color:#DCA79A; }
+  .opt-btn.wrongpick .opt-mark{ background:var(--bad); border-color:#DCA79A; color:#4E241A; }
+  .opt-btn.dim{ opacity:.5; }
+
+  .time-row{ display:flex; align-items:center; gap:12px; max-width:560px; margin:22px auto 0; }
+  .time-row > svg{ width:20px; height:20px; color:var(--accent-dark); }
+  .time-track{ flex:1; height:15px; border-radius:99px; background:#EFE5D5; border:1px solid var(--line); overflow:hidden; display:flex; }
+  .time-fill{ height:100%; width:100%; background:linear-gradient(90deg, #D18F70, var(--accent-dark)); border-radius:99px; transition:width .1s linear, background .4s ease; }
+  .time-fill.low{ background:linear-gradient(90deg, var(--bad), #C0604E); }
+  .time-sec{ font-weight:800; min-width:52px; text-align:right; font-variant-numeric:tabular-nums; color:var(--accent-dark); }
+  .time-sec.low{ color:var(--bad-ink); }
+
+  /* ---------- разбор ---------- */
+  .fb-wrap{ display:flex; flex-direction:column; align-items:center; gap:15px; text-align:center; }
+  .status-chip{ padding:8px 20px; border-radius:99px; font-weight:800; font-size:.95rem; border:1px solid; }
+  .status-chip.ok{ background:var(--ok-soft); border-color:#B9CBAF; color:var(--ok-ink); }
+  .status-chip.bad{ background:var(--bad-soft); border-color:#E5B4A6; color:var(--bad-ink); }
+  .status-chip.warn{ background:var(--warn-soft); border-color:#E7D5A9; color:var(--warn-ink); }
+  .fb-card{
+    display:flex; align-items:center; gap:14px; flex-wrap:wrap; justify-content:center;
+    background:var(--ok-soft); border:1px solid #B9CBAF; border-radius:16px;
+    padding:18px 28px; font-family:var(--font-head); font-weight:600;
+    font-size:clamp(1.25rem, 3vw, 1.6rem); color:#3C4E34; text-align:center;
+  }
+  .fb-card svg{ width:24px; height:24px; color:var(--ok-ink); flex:0 0 auto; }
+  .fb-exp{ max-width:600px; color:var(--muted); font-size:.95rem; }
+  .fb-exp .ex{ color:var(--accent-dark); font-weight:700; }
+
+  /* ---------- результаты ---------- */
+  .result{
+    display:flex; flex-direction:column; align-items:center; gap:13px; text-align:center;
+    padding:38px 24px; border:1.5px dashed #E0BFA6; border-radius:20px;
+    background:linear-gradient(180deg, #FDF7ED, #FAF0E0);
+  }
+  .result h3{ font-size:1.8rem; font-weight:600; }
+  .sparkle-row{ display:flex; gap:10px; }
+  .sparkle-row svg{ width:20px; height:20px; color:#D8A852; animation:twinkle 1.8s ease infinite; }
+  .sparkle-row svg:nth-child(2){ animation-delay:.4s; width:26px; height:26px; }
+  .sparkle-row svg:nth-child(3){ animation-delay:.8s; }
+  @keyframes twinkle{ 0%,100%{ opacity:.5; transform:scale(.9);} 50%{ opacity:1; transform:scale(1.1);} }
+
+  .big-time{ font-family:var(--font-head); font-weight:700; font-size:clamp(2.2rem, 6vw, 3rem); color:var(--accent-dark); line-height:1.1; }
+  .stars{ display:flex; gap:8px; margin-top:2px; }
+  .rstar{ width:40px; height:40px; fill:none; stroke:#D9CFC2; stroke-width:1.4; }
+  .rstar.on{ fill:#E7BC5F; stroke:#C99A3E; animation:starpop .5s ease backwards; }
+  @keyframes starpop{ 0%{ transform:scale(0) rotate(-30deg);} 70%{ transform:scale(1.25);} 100%{ transform:scale(1);} }
+  .result .msg{ color:var(--muted); max-width:460px; }
+  .ring-wrap svg{ display:block; }
+  .ring-detail{ font-size:.95rem; color:var(--muted); font-weight:700; }
+
+  .break-list{ display:flex; flex-direction:column; width:100%; max-width:600px; }
+  .break-row{ display:flex; align-items:center; gap:12px; padding:9px 2px; border-bottom:1px dashed var(--line); flex-wrap:wrap; }
+  .break-row:last-child{ border-bottom:none; }
+  .break-row .bn{ flex:0 0 auto; font-size:.76rem; font-weight:800; color:var(--accent-dark); width:62px; text-align:left; }
+  .break-row .bname{ flex:1; min-width:170px; font-size:.9rem; color:var(--muted); font-weight:700; }
+  .mini-bar{ flex:0 0 110px; height:7px; border-radius:99px; background:#ECE4D7; overflow:hidden; display:flex; }
+  .mini-fill2{ height:100%; border-radius:99px; background:var(--ok); }
+  .break-row .bscore{ font-size:.88rem; color:var(--muted); font-variant-numeric:tabular-nums; }
+
+  .remind{ display:flex; align-items:center; gap:18px; flex-wrap:wrap; background:var(--warn-soft); border:1px solid #E7D5A9; padding:22px 28px; }
+  .remind-ico{
+    flex:0 0 auto; width:52px; height:52px; border-radius:50%;
+    background:#FBF3DE; border:1px solid #E7D5A9;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .remind-ico svg{ width:25px; height:25px; color:var(--warn-ink); }
+  .remind p{ flex:1; min-width:220px; color:#6E5A2E; }
+  .remind b{ color:#5C4A21; }
+  .remind-plane svg{ width:26px; height:26px; color:var(--accent-dark); }
+
+  footer{ display:flex; align-items:center; justify-content:center; gap:12px; padding:14px 0 26px; }
+  footer .hand{ font-size:1.9rem; font-weight:700; transform:rotate(-1.5deg); }
+  footer svg{ width:20px; height:20px; color:var(--accent); }
+  footer .heart{ animation:beat 1.6s ease infinite; }
+  @keyframes beat{ 0%,100%{ transform:scale(1);} 12%{ transform:scale(1.22);} 24%{ transform:scale(1);} }
+
+  @media (max-width:640px){
+    .card{ padding:24px 20px; }
+    .cover{ padding:30px 22px; }
+    .d-mountain{ display:none; }
+    .block-head{ flex-direction:column; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{ animation:none !important; transition:none !important; }
+    .reveal{ opacity:1; transform:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-layer"></div>
+<div class="bg-overlay"></div>
+
+<div class="container">
+
+  <!-- ================= ШАПКА ================= -->
+  <header class="card cover reveal">
+    <svg class="doodle d-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V17h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>
+    </svg>
+    <svg class="doodle d-mountain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2.5 19 9.5 6.5l4.3 7.1 2.8-4.2 4.9 9.6Z"/><circle cx="19" cy="4.6" r="2"/>
+    </svg>
+    <svg class="doodle d-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+      <circle cx="12" cy="12" r="4.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/>
+    </svg>
+
+    <div class="cover-top">
+      <span class="tag">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        Английский язык · A1
+      </span>
+      <span class="date" id="dateNow"></span>
+    </div>
+
+    <div>
+      <h1>Домашняя работа</h1>
+      <svg class="squiggle" width="200" height="14" viewBox="0 0 200 14" fill="none">
+        <path d="M3 9 Q 15 1 27 9 T 51 9 T 75 9 T 99 9 T 123 9 T 147 9 T 171 9 T 195 9" stroke="#C97B5B" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span class="for-note">для Alex</span>
+    </div>
+
+    <p class="lead">Сегодня два задания: сначала <b>собери все пары слов</b> на скорость, а потом — <b>большой тест на время</b> по всей грамматике A1: от местоимений до Past Simple.</p>
+
+    <div class="chips">
+      <span class="chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3.5" width="12.5" height="16.5" rx="2.2"/><path d="M5.5 6.8H5a2 2 0 0 0-2 2v9.7a2 2 0 0 0 2 2h9.3"/></svg>
+        12 пар слов
+      </span>
+      <span class="chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.6V12l2.9 1.9"/></svg>
+        44 вопроса · 8 ступеней
+      </span>
+      <span class="chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>
+        примерно 25 минут
+      </span>
+    </div>
+  </header>
+
+  <!-- ================= ШАГИ ================= -->
+  <div class="steps reveal">
+    <div class="step">
+      <div class="step-ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3.5" width="12.5" height="16.5" rx="2.2"/><path d="M5.5 6.8H5a2 2 0 0 0-2 2v9.7a2 2 0 0 0 2 2h9.3"/></svg>
+      </div>
+      <div>
+        <div class="step-over">шаг 1</div>
+        <h3>Найди пары</h3>
+        <p>Открывай карточки и соединяй слово с определением. Таймер идёт!</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.6V12l2.9 1.9"/></svg>
+      </div>
+      <div>
+        <div class="step-over">шаг 2</div>
+        <h3>Большой тест</h3>
+        <p>44 вопроса по всем темам A1. На каждый — 15 секунд, выбирай ответ!</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.5" width="18" height="12.5" rx="2.5"/><path d="M8.3 7.5l1.4-2.3h4.6l1.4 2.3"/><circle cx="12" cy="13.5" r="3.4"/></svg>
+      </div>
+      <div>
+        <div class="step-over">шаг 3</div>
+        <h3>Отправь результат</h3>
+        <p>Сделай скриншот готовой страницы и отправь его в Telegram.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= БЛОК 1: MEMORY ================= -->
+  <section class="card block reveal" id="block1">
+    <div class="block-head">
+      <div class="block-title-row">
+        <div class="block-badge">1</div>
+        <div>
+          <div class="block-overline">лексика · игра на скорость</div>
+          <h2>Найди пары</h2>
+          <p class="block-sub">Открывай карточки по две и соединяй слово с его определением.</p>
+        </div>
+      </div>
+      <div class="head-chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.6V12l2.9 1.9"/></svg>
+        <span id="memTimeText">00:00</span>
+      </div>
+    </div>
+
+    <div class="start-screen" id="memStart">
+      <div class="start-ico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3.5" width="12.5" height="16.5" rx="2.2"/><path d="M5.5 6.8H5a2 2 0 0 0-2 2v9.7a2 2 0 0 0 2 2h9.3"/></svg>
+      </div>
+      <p class="note">24 карточки · 12 пар «слово — определение» · таймер стартует сразу</p>
+      <button class="btn btn-primary" onclick="startMemory()">
+        Начать игру
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+      <p class="hand" style="transform:rotate(-1.5deg)">постарайся как можно быстрее!</p>
+    </div>
+
+    <div class="hidden" id="memGame">
+      <div class="mem-stats">
+        <span>Найдено <b id="memPairs">0</b> из 12 пар</span>
+        <div class="mini-track"><div class="mini-fill" id="memBar"></div></div>
+      </div>
+      <div class="mem-grid" id="memGrid"></div>
+    </div>
+
+    <div class="result hidden" id="memResult">
+      <div class="sparkle-row">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>
+      </div>
+      <h3>Все пары найдены!</h3>
+      <div class="big-time" id="memFinalTime">0 с</div>
+      <div class="stars" id="memStars"></div>
+      <p class="msg" id="memMsg"></p>
+    </div>
+  </section>
+
+  <!-- ================= БЛОК 2: БОЛЬШОЙ ТЕСТ ================= -->
+  <section class="card block reveal" id="block2">
+    <div class="block-head">
+      <div class="block-title-row">
+        <div class="block-badge">2</div>
+        <div>
+          <div class="block-overline">грамматика A1 · большой тест</div>
+          <h2>Тест по всем темам</h2>
+          <p class="block-sub">44 вопроса по всем 8 ступеням A1 — от местоимений до Past Simple. На каждый вопрос — 15 секунд!</p>
+        </div>
+      </div>
+      <div class="head-chip" id="qChip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.6V12l2.9 1.9"/></svg>
+        <span id="qChipText">15 с</span>
+      </div>
+    </div>
+
+    <div id="testIntro">
+      <div class="start-screen" style="padding-top:8px">
+        <div class="stage-tags">
+          <span class="stage-tag">1 · Basics of communication</span>
+          <span class="stage-tag">2 · Naming &amp; describing</span>
+          <span class="stage-tag">3 · Existence &amp; possession</span>
+          <span class="stage-tag">4 · Actions &amp; routines</span>
+          <span class="stage-tag">5 · Ability &amp; instructions</span>
+          <span class="stage-tag">6 · Time &amp; questions</span>
+          <span class="stage-tag">7 · Happening now</span>
+          <span class="stage-tag">8 · The past</span>
+        </div>
+        <button class="btn btn-primary" onclick="startTest()">
+          Начать тест
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <p class="hand" style="transform:rotate(-1.5deg)">вопросы идут вперемешку — будь внимательна!</p>
+      </div>
+    </div>
+
+    <!-- фаза: вопрос -->
+    <div class="hidden" id="qGame">
+      <div class="g-top">
+        <span class="step-chip" id="qStep">1 / 44</span>
+        <span class="stage-chip" id="qStage">Stage 1</span>
+      </div>
+      <div class="g-progress"><div class="mini-track"><div class="mini-fill" id="qBar"></div></div></div>
+
+      <div class="q-prompt">Выбери правильный вариант</div>
+      <div class="sentence" id="qText"></div>
+      <div class="opts" id="qOpts"></div>
+
+      <div class="time-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 7.6V12l2.9 1.9"/></svg>
+        <div class="time-track"><div class="time-fill" id="qFill"></div></div>
+        <span class="time-sec" id="qSecs">15 с</span>
+      </div>
+    </div>
+
+    <!-- фаза: разбор -->
+    <div class="fb-wrap hidden" id="qFeedback">
+      <div class="status-chip ok" id="qStatus">Верно!</div>
+      <div class="fb-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg>
+        <span id="qAnswer"></span>
+      </div>
+      <p class="fb-exp" id="qExp"></p>
+      <button class="btn btn-primary" onclick="nextQuestion()">
+        Дальше
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+
+    <!-- результат -->
+    <div class="result hidden" id="qResult">
+      <div class="ring-wrap">
+        <svg width="158" height="158" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="50" fill="none" stroke="#EFE3D1" stroke-width="11"/>
+          <circle id="qRingFill" cx="60" cy="60" r="50" fill="none" stroke="#A9BFA0" stroke-width="11" stroke-linecap="round"
+                  stroke-dasharray="314.16" stroke-dashoffset="314.16" transform="rotate(-90 60 60)"/>
+          <text id="qRingVal" x="60" y="66" text-anchor="middle" font-size="30" font-weight="700" fill="#3A3532" font-family="Playfair Display, Georgia, serif">0</text>
+          <text x="60" y="84" text-anchor="middle" font-size="11" fill="#6B625C">из 44</text>
+        </svg>
+      </div>
+      <h3 id="qTitle">Отлично!</h3>
+      <p class="ring-detail" id="qDetail"></p>
+      <div class="break-list" id="qBreak"></div>
+      <p class="msg" id="qMsg"></p>
+      <button class="btn btn-primary" onclick="restartTest()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        Пройти тест ещё раз
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= НАПОМИНАНИЕ ================= -->
+  <div class="card remind reveal">
+    <div class="remind-ico">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.5" width="18" height="12.5" rx="2.5"/><path d="M8.3 7.5l1.4-2.3h4.6l1.4 2.3"/><circle cx="12" cy="13.5" r="3.4"/></svg>
+    </div>
+    <p><b>Не забудь:</b> когда оба задания будут готовы, сделай скриншот этой страницы с результатами и отправь его в Telegram.</p>
+    <div class="remind-plane">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>
+    </div>
+  </div>
+
+  <footer class="reveal">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>
+    <span class="hand">Made for Alex with love</span>
+    <svg class="heart" viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.7C6.4 16.7 3 13.2 3 9.6 3 7 5 5 7.6 5c1.8 0 3.4 1 4.4 2.6C13 6 14.6 5 16.4 5 19 5 21 7 21 9.6c0 3.6-3.4 7.1-9 11.1z"/></svg>
+  </footer>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  var SPARKLE = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>';
+  var STAR = '<svg class="rstar" viewBox="0 0 24 24"><path d="M12 2.8l2.9 5.9 6.5.9-4.7 4.6 1.1 6.4L12 17.5l-5.8 3.1 1.1-6.4L2.6 9.6l6.5-.9z"/></svg>';
+
+  /* ================= ДАННЫЕ: БЛОК 1 ================= */
+  var VOCAB = [
+    { w:'appearance',   d:'how a person looks' },
+    { w:'topic',        d:'subject of discussion' },
+    { w:'to mix up',    d:'confuse, stir together' },
+    { w:'first aid kit',d:'container for emergency medical supplies' },
+    { w:'trustworthy',  d:'reliable, deserving trust' },
+    { w:'hesitate',     d:'to wait before you do something, because you are not sure' },
+    { w:'gut feeling',  d:'a strong feeling inside you that something is true' },
+    { w:'spontaneous',  d:'doing something without a plan' },
+    { w:'regret',       d:'to feel sad about something you did' },
+    { w:'on a whim',    d:'you do something suddenly, because you want to, not because you planned it' },
+    { w:'represent',    d:'to show or mean something' },
+    { w:'inner',        d:'inside, not outside' }
+  ];
+
+  /* ================= ДАННЫЕ: БЛОК 2 (44 вопроса, 8 ступеней) ================= */
+  var STAGES = {
+    1:'The basics of communication', 2:'Naming & describing', 3:'Existence & possession',
+    4:'Actions & routines', 5:'Ability & instructions', 6:'Time & questions',
+    7:'Happening now', 8:'The past'
+  };
+
+  var QUESTIONS = [
+    /* Stage 1 */
+    { s:1, q:'<span class="blank">___</span> is my friend. (речь о девочке)', o:['He','She','It'], a:'She', exp:'О девочке или женщине говорим <span class="ex">she</span>.' },
+    { s:1, q:'I’ve got a cat. <span class="blank">___</span> is black.', o:['He','It','They'], a:'It', exp:'О животных и предметах — <span class="ex">it</span>.' },
+    { s:1, q:'I <span class="blank">___</span> a student.', o:['am','is','are'], a:'am', exp:'С I — <span class="ex">am</span>: I am a student.' },
+    { s:1, q:'<span class="blank">___</span> you ready?', o:['Are','Is','Am'], a:'Are', exp:'С you — <span class="ex">are</span>: Are you ready?' },
+    { s:1, q:'This is Tom. <span class="blank">___</span> bag is blue.', o:['His','Her','Its'], a:'His', exp:'О мальчике или мужчине — <span class="ex">his</span>.' },
+    { s:1, q:'We love <span class="blank">___</span> teacher.', o:['our','their','your'], a:'our', exp:'«Мы» о себе — <span class="ex">our</span>.' },
+    /* Stage 2 */
+    { s:2, q:'one child → two <span class="blank">___</span>', o:['childs','children','childes'], a:'children', exp:'Неправильное существительное: <span class="ex">child → children</span>.' },
+    { s:2, q:'one watch → two <span class="blank">___</span>', o:['watchs','watchies','watches'], a:'watches', exp:'После -ch добавляем <span class="ex">-es</span>: watch → watches.' },
+    { s:2, q:'<span class="blank">___</span> book here in my hands is interesting.', o:['This','That','Those'], a:'This', exp:'Близко, единственное число — <span class="ex">this</span>.' },
+    { s:2, q:'Look at <span class="blank">___</span> stars over there!', o:['these','those','this'], a:'those', exp:'Далеко, множественное число — <span class="ex">those</span>.' },
+    { s:2, q:'<span class="blank">___</span> apple', o:['a','an','—'], a:'an', exp:'Перед гласным звуком — <span class="ex">an</span>: an apple.' },
+    { s:2, q:'<span class="blank">___</span> sandwich', o:['An','A','—'], a:'A', exp:'Перед согласным звуком — <span class="ex">a</span>: a sandwich.' },
+    { s:2, q:'a + big + house → <span class="blank">___</span>', o:['a house big','a big house','big a house'], a:'a big house', exp:'Прилагательное стоит <span class="ex">перед</span> существительным: a big house.' },
+    { s:2, q:'I’ve got + a + new + bike → <span class="blank">___</span>', o:['a bike new','new a bike','a new bike'], a:'a new bike', exp:'Порядок: артикль + прилагательное + существительное: <span class="ex">a new bike</span>.' },
+    /* Stage 3 */
+    { s:3, q:'There <span class="blank">___</span> a cat in the garden.', o:['is','are','am'], a:'is', exp:'Единственное число — <span class="ex">there is</span>.' },
+    { s:3, q:'There <span class="blank">___</span> two chairs in the kitchen.', o:['is','are','be'], a:'are', exp:'Множественное число — <span class="ex">there are</span>.' },
+    { s:3, q:'The ball is <span class="blank">___</span> the table. (внизу, на полу)', o:['under','on','next to'], a:'under', exp:'Внизу, под чем-то — <span class="ex">under</span>.' },
+    { s:3, q:'The bank is <span class="blank">___</span> the post office. (рядом, бок о бок)', o:['next to','under','in'], a:'next to', exp:'Рядом — <span class="ex">next to</span>.' },
+    { s:3, q:'She <span class="blank">___</span> got a brother.', o:['has','have','is'], a:'has', exp:'He / she / it — <span class="ex">has got</span>.' },
+    { s:3, q:'<span class="blank">___</span> they got a car?', o:['Have','Has','Are'], a:'Have', exp:'They — <span class="ex">have got</span>; в вопросе Have выходит вперёд.' },
+    /* Stage 4 */
+    { s:4, q:'He <span class="blank">___</span> in a bank.', o:['work','works','working'], a:'works', exp:'He / she / it — в Present Simple у глагола <span class="ex">-s</span>: works.' },
+    { s:4, q:'My sister <span class="blank">___</span> tea every day.', o:['drink','drinks','drinking'], a:'drinks', exp:'My sister = she → <span class="ex">drinks</span>.' },
+    { s:4, q:'I <span class="blank">___</span> like coffee.', o:['don’t','doesn’t','not'], a:'don’t', exp:'С I / you / we / they — <span class="ex">don’t</span>.' },
+    { s:4, q:'<span class="blank">___</span> your brother play football?', o:['Do','Does','Is'], a:'Does', exp:'Your brother = he → вопрос с <span class="ex">Does</span>.' },
+    { s:4, q:'She <span class="blank">___</span> goes to the gym on Mondays. (каждый понедельник, 100%)', o:['always','sometimes','never'], a:'always', exp:'100% — <span class="ex">always</span>.' },
+    { s:4, q:'Выбери правильный вариант:', o:['I drink always coffee in the morning.','I always drink coffee in the morning.','I drink coffee always in the morning.'], a:'I always drink coffee in the morning.', exp:'Наречие частоты стоит <span class="ex">перед</span> основным глаголом.' },
+    { s:4, q:'This is Anna. I love <span class="blank">___</span>.', o:['her','she','him'], a:'her', exp:'После глагола о женщине — объектное местоимение <span class="ex">her</span>.' },
+    { s:4, q:'We’re late! The teacher is waiting for <span class="blank">___</span>.', o:['we','us','our'], a:'us', exp:'После предлога — объектное местоимение: <span class="ex">us</span>.' },
+    /* Stage 5 */
+    { s:5, q:'Penguins <span class="blank">___</span> fly.', o:['can','can’t','don’t'], a:'can’t', exp:'Неспособность — <span class="ex">can’t</span>.' },
+    { s:5, q:'<span class="blank">___</span> I open the window? (просьба-разрешение)', o:['Can','Am','Do'], a:'Can', exp:'Просьба о разрешении — <span class="ex">Can I…?</span>' },
+    { s:5, q:'<span class="blank">___</span> run in the corridor!', o:['Don’t','Not','No'], a:'Don’t', exp:'Запрет — <span class="ex">Don’t + глагол</span>: Don’t run!' },
+    { s:5, q:'<span class="blank">___</span> down, please.', o:['Sit','Sits','To sit'], a:'Sit', exp:'Команда или просьба — глагол без подлежащего: <span class="ex">Sit down</span>.' },
+    /* Stage 6 */
+    { s:6, q:'<span class="blank">___</span> Monday', o:['at','on','in'], a:'on', exp:'Дни недели — <span class="ex">on</span>: on Monday.' },
+    { s:6, q:'<span class="blank">___</span> the evening', o:['in','on','at'], a:'in', exp:'Части дня — <span class="ex">in</span>: in the evening. Но: at night!' },
+    { s:6, q:'<span class="blank">___</span> is your name?', o:['What','Who','Where'], a:'What', exp:'Имя, предмет — <span class="ex">what</span>.' },
+    { s:6, q:'<span class="blank">___</span> many brothers do you have?', o:['How','What','Who'], a:'How', exp:'Количество исчисляемого — <span class="ex">how many</span>.' },
+    /* Stage 7 */
+    { s:7, q:'Look! It <span class="blank">___</span>.', o:['rains','is raining','rain'], a:'is raining', exp:'Прямо сейчас — <span class="ex">Present Continuous</span>: is raining.' },
+    { s:7, q:'I <span class="blank">___</span> my homework now.', o:['am doing','do','does'], a:'am doing', exp:'now → <span class="ex">am doing</span>.' },
+    { s:7, q:'Every day I <span class="blank">___</span> to work by car.', o:['go','am going','goes'], a:'go', exp:'Привычка (every day) — <span class="ex">Present Simple</span>: go.' },
+    { s:7, q:'Be quiet! The baby <span class="blank">___</span>.', o:['sleeps','is sleeping','sleep'], a:'is sleeping', exp:'В момент речи — <span class="ex">Present Continuous</span>: is sleeping.' },
+    /* Stage 8 */
+    { s:8, q:'Yesterday I <span class="blank">___</span> at home.', o:['was','were','am'], a:'was', exp:'I в прошлом — <span class="ex">was</span>.' },
+    { s:8, q:'They <span class="blank">___</span> tired last night.', o:['was','were','are'], a:'were', exp:'They в прошлом — <span class="ex">were</span>.' },
+    { s:8, q:'Last summer we <span class="blank">___</span> to the sea.', o:['goed','went','gone'], a:'went', exp:'Неправильный глагол: go → <span class="ex">went</span>.' },
+    { s:8, q:'I <span class="blank">___</span> TV yesterday.', o:['watched','watch','watching'], a:'watched', exp:'Правильный глагол: watch → <span class="ex">watched</span>.' }
+  ];
+
+  var Q_TIME = 15;
+
+  function $(id){ return document.getElementById(id); }
+  function show(el){ el.classList.remove('hidden'); }
+  function hide(el){ el.classList.add('hidden'); }
+  function shuffle(a){
+    var arr = a.slice();
+    for (var i = arr.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+
+  $('dateNow').textContent = new Intl.DateTimeFormat('ru-RU', { day:'numeric', month:'long' }).format(new Date());
+
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold:.1 });
+    reveals.forEach(function(el){ io.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* ================= БЛОК 1: MEMORY ================= */
+  var memStarted = false, memFinished = false;
+  var memFirst = null, memLock = false, memPairsFound = 0, memSeconds = 0, memTimer = null;
+
+  function fmtClock(s){
+    var m = Math.floor(s / 60), r = s % 60;
+    return (m < 10 ? '0' + m : m) + ':' + (r < 10 ? '0' + r : r);
+  }
+  function fmtNice(s){
+    var m = Math.floor(s / 60), r = s % 60;
+    return m > 0 ? m + ' мин ' + r + ' с' : r + ' с';
+  }
+
+  window.startMemory = function(){
+    memStarted = true;
+    hide($('memStart'));
+    show($('memGame'));
+
+    var deck = [];
+    VOCAB.forEach(function(w, i){
+      deck.push({ id:i, text:w.w, lang:'en' });
+      deck.push({ id:i, text:w.d, lang:'def' });
+    });
+
+    var grid = $('memGrid');
+    grid.innerHTML = '';
+    shuffle(deck).forEach(function(c){
+      var el = document.createElement('div');
+      el.className = 'mem-card';
+      el.dataset.id = c.id;
+      el.setAttribute('role', 'button');
+      el.setAttribute('aria-label', 'карточка');
+      el.tabIndex = 0;
+      el.innerHTML =
+        '<div class="mem-inner">' +
+          '<div class="mem-face mem-front">' + SPARKLE + '</div>' +
+          '<div class="mem-face mem-back">' +
+            '<span class="dot ' + c.lang + '"></span>' +
+            '<span class="mem-word ' + c.lang + '">' + c.text + '</span>' +
+          '</div>' +
+        '</div>';
+      el.addEventListener('click', function(){ onMemClick(el); });
+      el.addEventListener('keydown', function(e){
+        if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); onMemClick(el); }
+      });
+      grid.appendChild(el);
+    });
+
+    memPairsFound = 0; memFirst = null; memLock = false; memSeconds = 0;
+    $('memTimeText').textContent = '00:00';
+    updateMemStats();
+
+    clearInterval(memTimer);
+    memTimer = setInterval(function(){
+      memSeconds++;
+      $('memTimeText').textContent = fmtClock(memSeconds);
+    }, 1000);
+  };
+
+  function updateMemStats(){
+    $('memPairs').textContent = memPairsFound;
+    $('memBar').style.width = (memPairsFound / VOCAB.length * 100) + '%';
+  }
+
+  function onMemClick(card){
+    if (memLock) return;
+    if (card.classList.contains('matched') || card.classList.contains('flipped')) return;
+
+    card.classList.add('flipped');
+    if (!memFirst){ memFirst = card; return; }
+
+    memLock = true;
+    var second = card, first = memFirst;
+
+    if (first.dataset.id === second.dataset.id){
+      setTimeout(function(){
+        first.classList.add('matched'); second.classList.add('matched');
+        first.classList.remove('flipped'); second.classList.remove('flipped');
+        memPairsFound++;
+        updateMemStats();
+        memFirst = null; memLock = false;
+        if (memPairsFound === VOCAB.length) finishMemory();
+      }, 380);
+    } else {
+      first.classList.add('shake'); second.classList.add('shake');
+      setTimeout(function(){
+        first.classList.remove('flipped', 'shake');
+        second.classList.remove('flipped', 'shake');
+        memFirst = null; memLock = false;
+      }, 950);
+    }
+  }
+
+  function finishMemory(){
+    clearInterval(memTimer);
+    memFinished = true;
+    setTimeout(function(){
+      hide($('memGame'));
+      show($('memResult'));
+      $('memFinalTime').textContent = fmtNice(memSeconds);
+
+      var n = memSeconds <= 80 ? 3 : (memSeconds <= 150 ? 2 : 1);
+      var html = '';
+      for (var i = 0; i < 3; i++){
+        html += STAR.replace('class="rstar"', 'class="rstar' + (i < n ? ' on' : '') + '" style="animation-delay:' + (i * 0.18) + 's"');
+      }
+      $('memStars').innerHTML = html;
+      $('memMsg').textContent =
+        n === 3 ? 'Вау, как быстро! Отличная память.' :
+        n === 2 ? 'Отличный результат! Слова уже почти твои.' :
+                  'Готово! Загляни в карточки ещё раз — и в следующий раз будет быстрее.';
+    }, 700);
+  }
+
+  /* ================= БЛОК 2: ТЕСТ ================= */
+  var testStarted = false, testFinished = false;
+  var qOrder = [], qIdx = 0, qScore = 0;
+  var qTimer = null, qLeft = Q_TIME, qRevealed = false;
+  var stageStats = {};
+
+  window.startTest = function(){
+    testStarted = true; testFinished = false;
+    qIdx = 0; qScore = 0;
+    stageStats = {};
+    for (var s = 1; s <= 8; s++){ stageStats[s] = { c:0, t:0 }; }
+    qOrder = shuffle(QUESTIONS.slice());
+    hide($('testIntro'));
+    hide($('qResult'));
+    showQuestion();
+  };
+
+  function showQuestion(){
+    qRevealed = false;
+    var it = qOrder[qIdx];
+
+    hide($('qFeedback'));
+    show($('qGame'));
+
+    $('qStep').textContent = (qIdx + 1) + ' / ' + qOrder.length;
+    $('qStage').textContent = 'Stage ' + it.s + ' · ' + STAGES[it.s];
+    $('qBar').style.width = ((qIdx + 1) / qOrder.length * 100) + '%';
+    $('qText').innerHTML = it.q;
+
+    var box = $('qOpts');
+    box.innerHTML = '';
+    var letters = ['A', 'B', 'C'];
+    shuffle(it.o.slice()).forEach(function(opt, i){
+      var b = document.createElement('button');
+      b.className = 'opt-btn';
+      b.dataset.val = opt;
+      b.innerHTML = '<span class="opt-mark">' + letters[i] + '</span><span>' + opt + '</span>';
+      b.addEventListener('click', function(){ answerQuestion(opt, b); });
+      box.appendChild(b);
+    });
+
+    startQTimer();
+  }
+
+  function startQTimer(){
+    qLeft = Q_TIME;
+    paintQ();
+    clearInterval(qTimer);
+    qTimer = setInterval(function(){
+      qLeft -= 0.1;
+      if (qLeft <= 0){ qLeft = 0; paintQ(); clearInterval(qTimer); revealQuestion(null, true); return; }
+      paintQ();
+    }, 100);
+  }
+
+  function paintQ(){
+    var secs = Math.ceil(qLeft);
+    var low = qLeft <= 5;
+    $('qFill').style.width = (qLeft / Q_TIME * 100) + '%';
+    $('qFill').classList.toggle('low', low);
+    $('qSecs').textContent = secs + ' с';
+    $('qSecs').classList.toggle('low', low);
+    $('qChipText').textContent = secs + ' с';
+    $('qChip').classList.toggle('low', low);
+  }
+
+  function answerQuestion(val, btnEl){
+    if (qRevealed) return;
+    clearInterval(qTimer);
+    revealQuestion(val, false);
+  }
+
+  function revealQuestion(userVal, timeout){
+    if (qRevealed) return;
+    qRevealed = true;
+    var it = qOrder[qIdx];
+    var correct = !timeout && userVal === it.a;
+
+    stageStats[it.s].t++;
+    if (correct){ qScore++; stageStats[it.s].c++; }
+
+    /* подсветка кнопок */
+    var btns = document.querySelectorAll('#qOpts .opt-btn');
+    btns.forEach(function(b){
+      b.disabled = true;
+      var v = b.dataset.val;
+      if (v === it.a){ b.classList.add('correct'); }
+      else if (!timeout && v === userVal){ b.classList.add('wrongpick'); }
+      else { b.classList.add('dim'); }
+    });
+
+    var st = $('qStatus');
+    if (correct){ st.textContent = 'Верно!'; st.className = 'status-chip ok'; }
+    else if (timeout){ st.textContent = 'Время вышло!'; st.className = 'status-chip warn'; }
+    else { st.textContent = 'Ошибка'; st.className = 'status-chip bad'; }
+
+    $('qAnswer').textContent = it.a;
+    $('qExp').innerHTML = it.exp;
+
+    setTimeout(function(){
+      hide($('qGame'));
+      show($('qFeedback'));
+    }, 650);
+  }
+
+  window.nextQuestion = function(){
+    qIdx++;
+    if (qIdx >= qOrder.length){ finishTest(); }
+    else { showQuestion(); }
+  };
+
+  function finishTest(){
+    clearInterval(qTimer);
+    testFinished = true;
+
+    hide($('qGame'));
+    hide($('qFeedback'));
+    show($('qResult'));
+
+    $('qChipText').textContent = 'готово';
+    $('qChip').classList.remove('low');
+
+    var total = qOrder.length;
+    $('qRingVal').textContent = qScore;
+    $('qDetail').textContent = 'Верных ответов: ' + qScore + ' · Ошибок и просроченных: ' + (total - qScore);
+
+    var rows = '';
+    for (var s = 1; s <= 8; s++){
+      var st = stageStats[s];
+      rows += '<div class="break-row">' +
+        '<span class="bn">Stage ' + s + '</span>' +
+        '<span class="bname">' + STAGES[s] + '</span>' +
+        '<span class="mini-bar"><span class="mini-fill2" style="width:' + (st.t ? st.c / st.t * 100 : 0) + '%"></span></span>' +
+        '<span class="bscore">' + st.c + ' / ' + st.t + '</span></div>';
+    }
+    $('qBreak').innerHTML = rows;
+
+    var title, msg, color;
+    if (qScore === total){
+      title = 'Идеально!'; msg = 'Все 44 из 44 — весь A1 как на ладони. Блестяще!'; color = '#A9BFA0';
+    } else if (qScore >= 36){
+      title = 'Отлично!'; msg = 'Очень крепкий результат! Загляни в разбор ошибок — и будет идеально.'; color = '#A9BFA0';
+    } else if (qScore >= 26){
+      title = 'Хорошая работа!'; msg = 'База есть! Посмотри, какие ступени проседают, и повтори эти правила.'; color = '#E8C989';
+    } else {
+      title = 'Есть куда расти!'; msg = 'Ничего страшного — повтори правила по ступеням и пройди тест ещё раз.'; color = '#D98B7A';
+    }
+    $('qTitle').textContent = title;
+    $('qMsg').textContent = msg;
+
+    var ring = $('qRingFill');
+    var C = 314.16;
+    ring.setAttribute('stroke', color);
+    ring.style.transition = 'none';
+    ring.setAttribute('stroke-dashoffset', C);
+    setTimeout(function(){
+      ring.style.transition = 'stroke-dashoffset 1.1s ease';
+      ring.setAttribute('stroke-dashoffset', C * (1 - qScore / total));
+    }, 120);
+  }
+
+  window.restartTest = function(){
+    startTest();
+    document.getElementById('block2').scrollIntoView({ behavior:'smooth', block:'start' });
+  };
+
+  /* ---------- служебное ---------- */
+  window.addEventListener('beforeunload', function(e){
+    var inProgress = (memStarted && !memFinished) || (testStarted && !testFinished);
+    if (inProgress){ e.preventDefault(); e.returnValue = ''; }
+  });
+
+})();
+</script>
+
+</body>
+</html>
